@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Star Players | NBA Fan Hub{% endblock %}
+
+{% block content %}
+
+<section class="mb-4">
+    <h1 class="section-title">NBA Star Players</h1>
+    <p class="text-muted">
+        Explore points, rebounds, and assists per game.
+    </p>
+</section>
+
+<div class="row g-4">
+    {% for player in players %}
+    <div class="col-sm-6 col-lg-3">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <div
+                    class="rounded-circle bg-primary text-white
+                           d-flex align-items-center justify-content-center
+                           mx-auto mb-3"
+                    style="width: 70px; height: 70px; font-size: 24px;"
+                >
+                    {{ player.name[0] }}
+                </div>
+
+                <h5 class="card-title">{{ player.name }}</h5>
+                <p class="text-muted">{{ player.team }}</p>
+
+                <hr>
+
+                <div class="row">
+                    <div class="col-4">
+                        <h5>{{ player.points }}</h5>
+                        <small>PPG</small>
+                    </div>
+
+                    <div class="col-4">
+                        <h5>{{ player.rebounds }}</h5>
+                        <small>RPG</small>
+                    </div>
+
+                    <div class="col-4">
+                        <h5>{{ player.assists }}</h5>
+                        <small>APG</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="alert alert-info mt-4">
+    <strong>Stat guide:</strong>
+    PPG = points per game, RPG = rebounds per game,
+    and APG = assists per game.
+</div>
+
+{% endblock %}

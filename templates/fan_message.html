@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Fan Message | NBA Fan Hub{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+
+        <h1 class="section-title mb-2">Join the Conversation</h1>
+
+        <p class="text-muted mb-4">
+            Tell us which NBA team you support!
+        </p>
+
+        {% if message %}
+        <div class="alert alert-success" role="alert">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('fan_message') }}">
+
+                    <div class="mb-3">
+                        <label for="fan_name" class="form-label">
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="fan_name"
+                            name="fan_name"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="favorite_team" class="form-label">
+                            Favorite NBA Team
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="favorite_team"
+                            name="favorite_team"
+                            required
+                        >
+                            <option value="">Choose a team</option>
+                            <option>Boston Celtics</option>
+                            <option>Golden State Warriors</option>
+                            <option>Los Angeles Lakers</option>
+                            <option>Miami Heat</option>
+                            <option>New York Knicks</option>
+                            <option>Oklahoma City Thunder</option>
+                            <option>San Antonio Spurs</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="comment" class="form-label">
+                            Your Basketball Comment
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            id="comment"
+                            name="comment"
+                            rows="4"
+                            placeholder="Tell us what you think about the NBA..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-nba w-100">
+                        Submit Message
+                    </button>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
